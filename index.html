@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estante Encantada — Avaliação de Livros Infantis</title>
+  <meta name="description" content="Avalie livros infantis e descubra se são recomendados para crianças, adolescentes ou adultos.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Nunito+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero__shelf" aria-hidden="true">
+      <div class="book b1"></div>
+      <div class="book b2"></div>
+      <div class="book b3"></div>
+      <div class="book b4"></div>
+      <div class="book b5"></div>
+      <div class="book b6"></div>
+    </div>
+    <div class="hero__content">
+      <p class="eyebrow">catálogo &amp; carimbo de recomendação</p>
+      <h1>Estante Encantada</h1>
+      <p class="hero__subtitle">Um cantinho para registrar o que você leu e carimbar cada história com a idade certa para aproveitá-la: criança, adolescente ou adulto.</p>
+      <div class="hero__stats" id="heroStats" aria-live="polite">
+        <div class="stat">
+          <span class="stat__number" id="statTotal">0</span>
+          <span class="stat__label">livros na estante</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number" id="statAvg">–</span>
+          <span class="stat__label">nota média</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card form-card" id="form-section" aria-labelledby="form-title">
+      <h2 id="form-title"><span class="index-tab">ficha nova</span>Adicionar avaliação</h2>
+      <form id="reviewForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="title">Título do livro</label>
+            <input type="text" id="title" name="title" placeholder="Ex.: O Pequeno Príncipe" required maxlength="80">
+          </div>
+          <div class="field">
+            <label for="author">Autor(a)</label>
+            <input type="text" id="author" name="author" placeholder="Ex.: Antoine de Saint-Exupéry" required maxlength="60">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ageGroup">Recomendado para</label>
+            <select id="ageGroup" name="ageGroup" required>
+              <option value="" disabled selected>Selecione a faixa</option>
+              <option value="crianca">Criança (até 11 anos)</option>
+              <option value="adolescente">Adolescente (12–17 anos)</option>
+              <option value="adulto">Adulto (18+)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label id="ratingLabel">Sua nota</label>
+            <div class="star-input" id="starInput" role="radiogroup" aria-labelledby="ratingLabel">
+              <button type="button" class="star" data-value="1" role="radio" aria-checked="false" aria-label="1 estrela">★</button>
+              <button type="button" class="star" data-value="2" role="radio" aria-checked="false" aria-label="2 estrelas">★</button>
+              <button type="button" class="star" data-value="3" role="radio" aria-checked="false" aria-label="3 estrelas">★</button>
+              <button type="button" class="star" data-value="4" role="radio" aria-checked="false" aria-label="4 estrelas">★</button>
+              <button type="button" class="star" data-value="5" role="radio" aria-checked="false" aria-label="5 estrelas">★</button>
+            </div>
+            <input type="hidden" id="rating" name="rating" value="0">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="comment">Por que você recomenda (ou não) essa faixa etária?</label>
+          <textarea id="comment" name="comment" rows="3" placeholder="Ex.: Linguagem simples, mas os temas sobre perda podem exigir uma conversa com um adulto por perto." maxlength="280" required></textarea>
+        </div>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+
+        <button type="submit" class="btn-primary">Carimbar avaliação</button>
+      </form>
+    </section>
+
+    <section class="controls" aria-label="Filtros de avaliações">
+      <div class="filter-group" id="filterGroup" role="group" aria-label="Filtrar por faixa etária">
+        <button class="filter-btn is-active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="crianca">Crianças</button>
+        <button class="filter-btn" data-filter="adolescente">Adolescentes</button>
+        <button class="filter-btn" data-filter="adulto">Adultos</button>
+      </div>
+      <div class="search-field">
+        <label for="search" class="sr-only">Buscar por título ou autor</label>
+        <input type="search" id="search" placeholder="Buscar por título ou autor...">
+      </div>
+    </section>
+
+    <section class="reviews" aria-label="Livros avaliados">
+      <div class="reviews-grid" id="reviewsGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>Nenhum livro por aqui ainda. Que tal carimbar o primeiro lá em cima? 📚</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Estante Encantada — projeto pessoal de avaliação de livros infantis. As avaliações ficam guardadas apenas neste navegador.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
